@@ -1,0 +1,118 @@
+{% extends "manage/base.html" %}
+
+{% block title %}{{ mode }} product{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h2 class="mb-4">{{ mode }} product</h2>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.title.id_for_label }}">Title</label>
+        {{ form.title }}
+        {% for e in form.title.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.category.id_for_label }}">Category</label>
+        {{ form.category }}
+        {% for e in form.category.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.image.id_for_label }}">Product image</label>
+        {% if product and product.image %}
+          <div class="mb-2">
+            <img src="{{ product.image.url }}" alt="" style="max-height:140px" class="rounded border">
+            <div class="small text-muted">Current image. Choose a file below only if you want to replace it.</div>
+          </div>
+        {% endif %}
+        <input type="file" name="{{ form.image.html_name }}" id="{{ form.image.id_for_label }}"
+               class="form-control-file" accept="image/*" {% if not product %}required{% endif %}>
+        {% for e in form.image.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        <div id="preview-wrap" class="mt-2" style="display:none">
+          <img id="preview" alt="" style="max-height:140px" class="rounded border">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.extra_images.id_for_label }}">More images <span class="text-muted">(optional)</span></label>
+        {% if product and product.gallery.all %}
+          <div class="d-flex flex-wrap mb-2">
+            {% for g in product.gallery.all %}
+              <label class="mr-3 mb-2 text-center small" style="cursor:pointer">
+                <img src="{{ g.image.url }}" alt="" style="height:90px;width:90px;object-fit:cover" class="rounded border d-block mb-1">
+                <input type="checkbox" name="remove_images" value="{{ g.pk }}"> Remove
+              </label>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div>{{ form.extra_images }}</div>
+        <small class="form-text text-muted">Hold Ctrl (Cmd on Mac) to select several at once. On the website these play one after another when a visitor hovers over the product.</small>
+        {% for e in form.extra_images.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        <div id="extra-preview" class="d-flex flex-wrap mt-2"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.affiliate_url.id_for_label }}">Affiliate link</label>
+        {{ form.affiliate_url }}
+        {% for e in form.affiliate_url.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+        {% for e in form.description.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.highlights.id_for_label }}">Highlights <span class="text-muted">(optional)</span></label>
+        {{ form.highlights }}
+        <small class="form-text text-muted">{{ form.highlights.help_text }}</small>
+        {% for e in form.highlights.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group form-check">
+        {{ form.is_active }}
+        <label class="form-check-label" for="{{ form.is_active.id_for_label }}">Show on public homepage</label>
+      </div>
+
+      <button type="submit" class="btn btn-dark">Save product</button>
+      <a href="{% url 'manage_dashboard' %}" class="btn btn-link">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Show a preview of the newly chosen image before saving.
+  document.getElementById('{{ form.image.id_for_label }}').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    var wrap = document.getElementById('preview-wrap');
+    if (!file) { wrap.style.display = 'none'; return; }
+    document.getElementById('preview').src = URL.createObjectURL(file);
+    wrap.style.display = 'block';
+  });
+
+  // Show previews of the extra images chosen.
+  document.getElementById('{{ form.extra_images.id_for_label }}').addEventListener('change', function (e) {
+    var box = document.getElementById('extra-preview');
+    box.innerHTML = '';
+    Array.prototype.forEach.call(e.target.files, function (file) {
+      var im = document.createElement('img');
+      im.src = URL.createObjectURL(file);
+      im.className = 'rounded border mr-2 mb-2';
+      im.style.cssText = 'height:90px;width:90px;object-fit:cover';
+      box.appendChild(im);
+    });
+  });
+</script>
+{% endblock %}

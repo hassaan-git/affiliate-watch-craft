@@ -1,0 +1,50 @@
+{% extends "manage/base.html" %}
+
+{% block title %}Blog posts{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">Blog posts <small class="text-muted">({{ posts|length }})</small></h2>
+  <a href="{% url 'post_create' %}" class="btn btn-dark">+ Write post</a>
+</div>
+
+{% if posts %}
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead class="thead-light">
+      <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Written</th>
+        <th class="text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+      <tr>
+        <td><strong>{{ post.title }}</strong></td>
+        <td>
+          {% if post.is_published %}
+            <span class="badge badge-success">Published</span>
+          {% else %}
+            <span class="badge badge-secondary">Draft</span>
+          {% endif %}
+        </td>
+        <td class="small text-muted">{{ post.created_at|date:"d M Y" }}</td>
+        <td class="text-right text-nowrap">
+          <a href="{{ post.get_absolute_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark">View</a>
+          <a href="{% url 'post_edit' post.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+          <a href="{% url 'post_delete' post.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="text-center text-muted py-5 bg-light rounded">
+  <p class="mb-3">You haven't written any blog posts yet.</p>
+  <a href="{% url 'post_create' %}" class="btn btn-dark">Write your first post</a>
+</div>
+{% endif %}
+{% endblock %}

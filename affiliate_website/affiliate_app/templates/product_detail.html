@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }} | Modern Watches{% endblock %}
+{% block meta_description %}{{ product.description|truncatechars:155 }}{% endblock %}
+{% block meta_extra %}{% if not product.is_active %}<meta name="robots" content="noindex, nofollow">{% endif %}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mt-4">
+  <ol class="breadcrumb bg-transparent px-0 mb-2">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    {% if product.category %}
+      <li class="breadcrumb-item"><a href="{% url 'category' product.category %}">{{ product.get_category_display }}</a></li>
+    {% endif %}
+    <li class="breadcrumb-item active" aria-current="page">{{ product.title|truncatechars:40 }}</li>
+  </ol>
+</nav>
+
+<div class="row mb-5">
+  <!-- Pictures: thumbnails on the left, big picture on the right -->
+  <div class="col-lg-7 mb-4">
+    {% with urls=product.image_urls %}
+    <div class="pd-gallery">
+      {% if urls|length > 1 %}
+      <div class="pd-thumbs">
+        {% for u in urls %}
+          <button type="button" class="pd-thumb{% if forloop.first %} active{% endif %}" data-full="{{ u }}" aria-label="Show picture {{ forloop.counter }}">
+            <img src="{{ u }}" alt="">
+          </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="pd-main">
+        <img id="pdMain" src="{{ product.image.url }}" alt="{{ product.title }}">
+      </div>
+    </div>
+    {% endwith %}
+  </div>
+
+  <!-- Information -->
+  <div class="col-lg-5">
+    {% if not product.is_active %}
+      <div class="alert alert-warning py-2">Hidden product (only you can see this page).</div>
+    {% endif %}
+    {% if product.category %}
+      <a href="{% url 'category' product.category %}" class="badge badge-dark mb-2">{{ product.get_category_display }}</a>
+    {% endif %}
+    <h1 class="h2 mb-3">{{ product.title }}</h1>
+
+    {% if product.description %}
+      <div class="mb-3">{{ product.description|linebreaks }}</div>
+    {% endif %}
+
+    {% with items=product.highlight_list %}
+    {% if items %}
+      <h2 class="h5 mt-4">About this item</h2>
+      <ul class="pd-highlights">
+        {% for item in items %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% endwith %}
+
+    <a href="{{ product.affiliate_url }}" class="btn btn-warning btn-lg btn-block mt-4" target="_blank" rel="sponsored noopener noreferrer">Check Price &amp; Buy</a>
+    <p class="text-muted small mt-2">
+      You will be taken to the seller's website. This is an affiliate link, so I may earn a
+      commission at no extra cost to you. <a href="{% url 'disclosure' %}">Learn more</a>.
+    </p>
+  </div>
+</div>
+
+{% if related %}
+  <h2 class="h4 mb-3">More {{ product.get_category_display }} watches</h2>
+  {% include "partials/product_grid.html" with products=related %}
+{% endif %}
+
+<p class="mt-4 mb-5"><a href="{% url 'home' %}">&larr; Back to all watches</a></p>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% load static affiliate_tags %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="{% block meta_description %}{% endblock %}">
+    <meta name="author" content="">
+    {% block meta_extra %}{% endblock %}
+
+    <title>{% block title %}Modern Watches{% endblock %}</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{% static 'affiliate_app/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="{% static 'affiliate_app/css/modern-business.css' %}" rel="stylesheet">
+    <link href="{% static 'affiliate_app/css/sidebar.css' %}" rel="stylesheet">
+    <link href="{% static 'affiliate_app/css/gallery.css' %}" rel="stylesheet">
+    <link href="{% static 'affiliate_app/css/site.css' %}" rel="stylesheet">
+
+  </head>
+
+  <body>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <div class="d-flex align-items-center">
+          <button class="sidebar-toggle" id="sidebarToggle" type="button"
+                  aria-label="Open watch categories" aria-controls="sideDrawer" aria-expanded="false">&#9776;</button>
+          <a class="navbar-brand" href="{% url 'home' %}">WATCHES DEALS</a>
+        </div>
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'blog_list' %}">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'about' %}">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+            </li>
+            {% if user.is_superuser %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'manage_dashboard' %}">Manage</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Slide-out category sidebar -->
+    {% sidebar_categories as nav %}
+    <div class="side-overlay" id="sideOverlay"></div>
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true" aria-label="Watch categories">
+      <div class="side-drawer__head">
+        <span>Watch categories</span>
+        <button type="button" class="side-drawer__close" id="sideClose" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="side-list">
+        <li>
+          <a href="{% url 'home' %}" class="{% if nav.active == 'all' %}active{% endif %}">
+            <span>All watches</span><span class="count">{{ nav.total }}</span>
+          </a>
+        </li>
+        {% for c in nav.categories %}
+        <li>
+          <a href="{% url 'category' c.value %}" class="{% if nav.active == c.value %}active{% endif %}">
+            <span>{{ c.label }}</span><span class="count">{{ c.count }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="side-divider"></div>
+      <ul class="side-list">
+        <li><a href="{% url 'blog_list' %}"><span>Blog</span></a></li>
+      </ul>
+    </aside>
+
+    {% block header %}{% endblock %}
+
+    <!-- Page Content -->
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+    <!-- /.container -->
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <h5>Watches Deals</h5>
+            <p class="small mb-0">Hand-picked watch deals and guides. Browse by type, compare styles and find a watch that suits you.</p>
+          </div>
+
+          <div class="col-6 col-lg-2 mb-4">
+            <h5>Shop</h5>
+            <ul>
+              <li><a href="{% url 'home' %}">All watches</a></li>
+              {% for c in nav.categories %}
+                <li><a href="{% url 'category' c.value %}">{{ c.label }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3 mb-4">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="{% url 'about' %}">About Us</a></li>
+              <li><a href="{% url 'contact' %}">Contact Us</a></li>
+              <li><a href="{% url 'blog_list' %}">Blog</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3 mb-4">
+            <h5>Legal</h5>
+            <ul>
+              <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+              <li><a href="{% url 'disclosure' %}">Affiliate Disclosure</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="mb-1">Some links on this website are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+          <p class="mb-0">&copy; {% now "Y" %} Watches Deals. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="{% static 'affiliate_app/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'affiliate_app/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'affiliate_app/js/sidebar.js' %}"></script>
+    <script src="{% static 'affiliate_app/js/gallery.js' %}"></script>
+    <script src="{% static 'affiliate_app/js/product-detail.js' %}"></script>
+
+  </body>
+
+</html>

@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}Manage{% endblock %} | Watches Deals</title>
+    <link href="{% static 'affiliate_app/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'affiliate_app/css/modern-business.css' %}" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'manage_dashboard' %}">WATCHES DEALS · Admin</a>
+        <ul class="navbar-nav ml-auto flex-row">
+          <li class="nav-item mr-3">
+            <a class="nav-link" href="{% url 'home' %}" target="_blank" rel="noopener">View site</a>
+          </li>
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <form method="post" action="{% url 'manage_logout' %}" class="form-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+            </form>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container" style="margin-top: 2rem; margin-bottom: 3rem;">
+      {% if user.is_superuser %}
+        {% with section=request.resolver_match.url_name %}
+        <ul class="nav nav-tabs mb-4">
+          <li class="nav-item">
+            <a class="nav-link {% if 'post' not in section %}active{% endif %}" href="{% url 'manage_dashboard' %}">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if 'post' in section %}active{% endif %}" href="{% url 'manage_posts' %}">Blog posts</a>
+          </li>
+        </ul>
+        {% endwith %}
+      {% endif %}
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}" role="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+
+    <script src="{% static 'affiliate_app/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'affiliate_app/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Modern Watches{% endblock %}
+{% block meta_description %}Who runs Watches Deals and how we choose the watches we feature.{% endblock %}
+
+{% block content %}
+{# Edit the text below so it describes you and your site in your own words. #}
+<div class="row justify-content-center">
+  <div class="col-lg-8 static-page">
+    <h1 class="mt-4 mb-4">About Us</h1>
+
+    <p>Welcome to Watches Deals. This site is a hand-picked collection of watches, from everyday quartz pieces to automatic and solar models, gathered in one place so you can browse them by type and find something that suits your style and budget.</p>
+
+    <h2>What we do</h2>
+    <p>We look through online stores, pick watches that stand out for their design and value, and show them here with pictures, key features and a link to the seller. We also write articles and guides on our <a href="{% url 'blog_list' %}">blog</a>.</p>
+
+    <h2>How we make money</h2>
+    <p>Many links on this website are affiliate links. If you buy something after clicking one, we may earn a small commission at no extra cost to you. This helps keep the site running. Read our full <a href="{% url 'disclosure' %}">Affiliate Disclosure</a>.</p>
+
+    <h2>We do not sell watches ourselves</h2>
+    <p>Purchases, payments, shipping and returns are handled entirely by the seller's website. Prices and availability can change, so please check the seller's page for the latest details.</p>
+
+    <h2>Get in touch</h2>
+    <p>Questions, feedback or a watch you would like us to feature? Visit our <a href="{% url 'contact' %}">Contact Us</a> page.</p>
+  </div>
+</div>
+{% endblock %}

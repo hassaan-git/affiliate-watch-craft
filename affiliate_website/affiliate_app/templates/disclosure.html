@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Affiliate Disclosure | Modern Watches{% endblock %}
+{% block meta_description %}How Watches Deals earns money through affiliate links.{% endblock %}
+
+{% block content %}
+{# If you are an Amazon Associate, keep the Amazon sentence below. It is required by their program rules. #}
+<div class="row justify-content-center">
+  <div class="col-lg-8 static-page">
+    <h1 class="mt-4 mb-4">Affiliate Disclosure</h1>
+
+    <p>Watches Deals is supported by its readers. Many of the links on this website are affiliate links, which means that if you click a link and make a purchase, we may earn a commission at no additional cost to you.</p>
+
+    <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
+
+    <h2>What this means for you</h2>
+    <ul>
+      <li>The price you pay is the same whether or not you use our links.</li>
+      <li>Commissions help cover the cost of running the website and creating content.</li>
+      <li>We only feature watches we think are worth a look, and a commission never decides what we show.</li>
+    </ul>
+
+    <h2>Prices and availability</h2>
+    <p>Prices, stock and product details are set by the seller and can change at any time. Please check the seller's page for current information before you buy.</p>
+
+    <p>Questions? Visit our <a href="{% url 'contact' %}">Contact Us</a> page.</p>
+  </div>
+</div>
+{% endblock %}

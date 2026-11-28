@@ -1,0 +1,62 @@
+{% extends "manage/base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">Products <small class="text-muted">({{ products|length }})</small></h2>
+  <a href="{% url 'product_create' %}" class="btn btn-dark">+ Add product</a>
+</div>
+
+{% if products %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle bg-white">
+    <thead class="thead-light">
+      <tr>
+        <th style="width:90px">Image</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Added</th>
+        <th class="text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td><img src="{{ product.image.url }}" alt="" style="width:70px;height:70px;object-fit:cover;" class="rounded"></td>
+        <td>
+          <strong>{{ product.title }}</strong><br>
+          <a href="{{ product.affiliate_url }}" target="_blank" rel="noopener noreferrer nofollow" class="small">Open affiliate link</a>
+        </td>
+        <td>
+          {% if product.category %}
+            {{ product.get_category_display }}
+          {% else %}
+            <span class="badge badge-warning">Not set</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if product.is_active %}
+            <span class="badge badge-success">Visible</span>
+          {% else %}
+            <span class="badge badge-secondary">Hidden</span>
+          {% endif %}
+        </td>
+        <td class="small text-muted">{{ product.created_at|date:"d M Y" }}</td>
+        <td class="text-right text-nowrap">
+          <a href="{% url 'product_edit' product.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+          <a href="{% url 'product_delete' product.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="text-center text-muted py-5 bg-light rounded">
+  <p class="mb-3">No products yet.</p>
+  <a href="{% url 'product_create' %}" class="btn btn-dark">Add your first product</a>
+</div>
+{% endif %}
+{% endblock %}

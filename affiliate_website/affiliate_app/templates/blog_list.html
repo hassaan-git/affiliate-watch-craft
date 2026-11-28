@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Blog | Modern Watches{% endblock %}
+{% block meta_description %}Articles, guides and thoughts about watches.{% endblock %}
+
+{% block content %}
+<h1 class="my-4">Blog</h1>
+
+<div class="row">
+  {% for post in posts %}
+  <div class="col-lg-4 col-sm-6 mb-4">
+    <div class="card h-100">
+      {% if post.cover_image %}
+        <a href="{{ post.get_absolute_url }}"><img class="card-img-top" src="{{ post.cover_image.url }}" alt="{{ post.title }}"></a>
+      {% endif %}
+      <div class="card-body">
+        <h4 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h4>
+        <p class="text-muted small mb-2">{{ post.created_at|date:"j F Y" }}</p>
+        <p class="card-text">{% if post.summary %}{{ post.summary }}{% else %}{{ post.content|truncatewords:30 }}{% endif %}</p>
+        <a href="{{ post.get_absolute_url }}" class="btn btn-secondary">Read more</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <p class="text-center text-muted py-5">No articles yet. Check back soon!</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

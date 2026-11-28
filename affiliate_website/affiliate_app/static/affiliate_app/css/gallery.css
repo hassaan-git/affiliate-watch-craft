@@ -1,0 +1,36 @@
+/* Product card image gallery (hover to cycle through pictures) */
+
+.gallery-wrap {
+  display: block;
+  position: relative;
+}
+
+/* Fixed shape so the card does not change height when the picture changes.
+   Use "cover" instead of "contain" if you prefer cropped, edge-to-edge photos. */
+.product-img {
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  object-fit: contain;
+  width: 100%;
+}
+
+.gallery-dots {
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+.gallery-dots span {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+.gallery-dots span.on {
+  background: #212529;
+}

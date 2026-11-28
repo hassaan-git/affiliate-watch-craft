@@ -1,0 +1,53 @@
+{% extends "manage/base.html" %}
+
+{% block title %}{{ mode }} post{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <h2 class="mb-4">{{ mode }} blog post</h2>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="{{ form.title.id_for_label }}">Title</label>
+        {{ form.title }}
+        {% for e in form.title.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.summary.id_for_label }}">Summary <span class="text-muted">(optional)</span></label>
+        {{ form.summary }}
+        <small class="form-text text-muted">{{ form.summary.help_text }}</small>
+        {% for e in form.summary.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.content.id_for_label }}">Article</label>
+        {{ form.content }}
+        <small class="form-text text-muted">{{ form.content.help_text }}</small>
+        {% for e in form.content.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.cover_image.id_for_label }}">Cover image <span class="text-muted">(optional)</span></label>
+        <div>{{ form.cover_image }}</div>
+        {% for e in form.cover_image.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group form-check">
+        {{ form.is_published }}
+        <label class="form-check-label" for="{{ form.is_published.id_for_label }}">Published (untick to save as a draft)</label>
+      </div>
+
+      <button type="submit" class="btn btn-dark">Save post</button>
+      <a href="{% url 'manage_posts' %}" class="btn btn-link">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
